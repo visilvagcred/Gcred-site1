@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gcred Soluções Financeiras</title>
+<style>
+  body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+  }
+  header {
+    background: #FF6700;
+    padding: 20px;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+  }
+  main {
+    max-width: 480px;
+    margin: 20px auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .explicacao {
+    margin-bottom: 20px;
+  }
+  .modalidade {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  .icone {
+    font-size: 1.8em;
+    margin-right: 12px;
+    width: 40px;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1em;
+  }
+  button.submit-btn {
+    background: #FF6700;
+    border: none;
+    color: white;
+    padding: 14px;
+    font-size: 1.1em;
+    margin-top: 20px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  button.submit-btn:hover {
+    background: #cc5200;
+  }
+  .whatsapp-btn {
+    display: block;
+    background: #25D366;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 14px;
+    margin: 25px auto 0;
+    max-width: 480px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 1.2em;
+  }
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 12px;
+    color: #888;
+    font-size: 0.9em;
+  }
+</style>
+<script>
+function enviarFormulario(event) {
+  event.preventDefault();
+  const nome = document.getElementById('nome').value.trim();
+  const tipo = document.getElementById('tipo').value;
+  const telefone = document.getElementById('telefone').value.trim();
+
+  if (!nome || !telefone) {
+    alert('Por favor, preencha todos os campos.');
+    return;
+  }
+
+  const email = 'visilvagcred@gmail.com';
+  const subject = encodeURIComponent('Formulário Gcred - Novo Contato');
+  const body = encodeURIComponent(
+    `Olá,\n\nRecebemos um novo contato com os dados abaixo:\n\nNome: ${nome}\nTipo de Empréstimo: ${tipo}\nTelefone: ${telefone}\n\nAtenciosamente,\nGcred Soluções Financeiras`
+  );
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+}
+</script>
+</head>
+<body>
+<header>Gcred Soluções Financeiras</header>
+<main>
+<div class="explicacao">
+  <div class="modalidade"><div class="icone">💰</div><div><strong>Saque-Aniversário (FGTS)</strong> — Retire parte do seu FGTS anualmente, sem perder o saldo total.</div></div>
+  <div class="modalidade"><div class="icone">👷</div><div><strong>Crédito do Trabalhador</strong> — Empréstimo consignado para trabalhadores com desconto direto no salário.</div></div>
+  <div class="modalidade"><div class="icone">👵</div><div><strong>INSS</strong> — Empréstimo consignado para aposentados e pensionistas do INSS.</div></div>
+  <div class="modalidade"><div class="icone">👪</div><div><strong>Empréstimo Bolsa Família</strong> — Crédito especial para beneficiários do Bolsa Família.</div></div>
+</div>
+<form id="formulario" onsubmit="enviarFormulario(event)">
+  <label for="nome">Nome Completo</label>
+  <input type="text" id="nome" name="nome" required />
+  <label for="tipo">Tipo de Empréstimo</label>
+  <select id="tipo" name="tipo">
+    <option value="Saque-Aniversário (FGTS)">Saque-Aniversário (FGTS)</option>
+    <option value="Crédito do Trabalhador">Crédito do Trabalhador</option>
+    <option value="INSS">INSS</option>
+    <option value="Empréstimo Bolsa Família">Empréstimo Bolsa Família</option>
+  </select>
+  <label for="telefone">Telefone</label>
+  <input type="tel" id="telefone" name="telefone" required placeholder="(xx) xxxxx-xxxx" pattern="\\(\\d{2}\\) \\d{4,5}-\\d{4}" />
+  <button type="submit" class="submit-btn">Enviar Contato</button>
+</form>
+<a href="https://wa.me/5511947048426" target="_blank" class="whatsapp-btn">Chamar no WhatsApp</a>
+</main>
+<footer>
+  CNPJ 46.342.799/0001-03 - Gcred Soluções Financeiras
+</footer>
+</body>
+</html>
